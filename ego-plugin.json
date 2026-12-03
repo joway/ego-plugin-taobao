@@ -1,0 +1,145 @@
+{
+  "id": "taobao",
+  "name": "淘宝",
+  "version": "0.1.0",
+  "description": "Search products on taobao.com (Taobao and Tmall listings) using the signed-in browser session.",
+  "homepage": "https://github.com/joway/ego-plugin-taobao",
+  "engines": {
+    "egoPluginApi": 1
+  },
+  "domains": [
+    "taobao.com",
+    "tmall.com"
+  ],
+  "commands": {
+    "search": {
+      "entry": "search.mjs",
+      "readOnly": true,
+      "description": "Products matching a keyword on one page of Taobao search results.",
+      "args": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Search keyword, e.g. \"机械键盘\"."
+          },
+          "sort": {
+            "enum": [
+              "default",
+              "sales"
+            ],
+            "default": "default",
+            "description": "Result order; \"sales\" sorts by sales volume (page 1 only)."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 1,
+            "description": "Result page, 1-based."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 20,
+            "description": "Maximum number of items."
+          },
+          "includeAds": {
+            "type": "boolean",
+            "default": false,
+            "description": "Keep sponsored listings."
+          }
+        }
+      },
+      "returns": {
+        "type": "object",
+        "required": [
+          "query",
+          "page",
+          "items"
+        ],
+        "properties": {
+          "query": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "url",
+                "price",
+                "shop",
+                "ad"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^\\d+$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "url": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "priceNote": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Label next to the price, e.g. 补贴后."
+                },
+                "sales": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "As shown, e.g. 1万+人付款."
+                },
+                "shop": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "tmall": {
+                  "type": "boolean"
+                },
+                "ad": {
+                  "type": "boolean"
+                },
+                "image": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
